@@ -1,0 +1,165 @@
+/**
+ * Estilos para la página de Redes Sociales
+ * Lienzo Barbería
+ */
+
+/* ========================================
+   Reset y Base
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #d4a853;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   Grid de Tarjetas
+   ======================================== */
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* ========================================
+   Tarjeta de Red Social
+   ======================================== */
+
+.social-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(212, 168, 83, 0.2);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.social-card:hover {
+    transform: translateY(-10px);
+    border-color: #d4a853;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Iconos por plataforma */
+.social-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.social-card.facebook .social-icon { color: #1877f2; }
+.social-card.instagram .social-icon { color: #e4405f; }
+.social-card.twitter .social-icon { color: #1da1f2; }
+.social-card.whatsapp .social-icon { color: #25d366; }
+
+/* Contenido de la tarjeta */
+.social-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #d4a853;
+}
+
+.social-card .username {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+/* Botón de visita */
+.social-card .visit-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #d4a853;
+    color: #1a1a1a;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.social-card:hover .visit-btn {
+    background: #fff;
+}
+
+/* ========================================
+   Información de Actualización
+   ======================================== */
+
+.updated-info {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #d4a853;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+}

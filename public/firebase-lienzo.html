@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Firebase Lienzo</title>
+    <style>
+        :root {
+            --bg: #f5f1e8;
+            --ink: #2b2a28;
+            --muted: #6b6459;
+            --accent: #c3925b;
+            --dark: #1c1b19;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+        }
+        .wrap {
+            max-width: 980px;
+            margin: 28px auto;
+            padding: 0 16px;
+            display: grid;
+            gap: 16px;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid #e6dccb;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 1.7rem;
+        }
+        .sub {
+            margin: 0;
+            color: var(--muted);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .full { grid-column: 1 / -1; }
+        label {
+            display: block;
+            margin: 8px 0 5px;
+            color: #4c463d;
+            font-size: 0.92rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid #d9ccb6;
+            border-radius: 10px;
+            padding: 10px;
+            background: #fffefb;
+            font-family: inherit;
+        }
+        button {
+            margin-top: 12px;
+            border: 1px solid var(--dark);
+            background: var(--dark);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #estado {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        .item {
+            margin: 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee5d8;
+        }
+        .badge {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            background: #f3e6d3;
+            color: #875f30;
+        }
+        @media (max-width: 760px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <section class="card">
+            <h1>Firebase API | Lienzo</h1>
+            <p class="sub">Registro de clientes y citas en Firestore con actualizacion en tiempo real.</p>
+        </section>
+
+        <section class="card">
+            <div class="grid">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" placeholder="Nombre">
+                </div>
+                <div>
+                    <label for="correo">Correo</label>
+                    <input id="correo" type="email" placeholder="correo@email.com">
+                </div>
+                <div>
+                    <label for="servicio">Servicio</label>
+                    <select id="servicio">
+                        <option value="">Selecciona servicio</option>
+                        <option value="Corte de Pelo">Corte de Pelo</option>
+                        <option value="Corte + Barba">Corte + Barba</option>
+                        <option value="Afeitado Clasico">Afeitado Clasico</option>
+                        <option value="Diseno de Barba">Diseno de Barba</option>
+                        <option value="Tratamiento Capilar">Tratamiento Capilar</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="barbero">Barbero</label>
+                    <select id="barbero">
+                        <option value="">Selecciona barbero</option>
+                        <option value="Carlos Mendoza">Carlos Mendoza</option>
+                        <option value="Miguel Torres">Miguel Torres</option>
+                        <option value="Juan Ramirez">Juan Ramirez</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="fecha">Fecha y hora</label>
+                    <input id="fecha" type="datetime-local">
+                </div>
+                <div class="full">
+                    <label for="notas">Notas</label>
+                    <textarea id="notas" rows="3" placeholder="Notas de la cita"></textarea>
+                </div>
+            </div>
+            <button id="btn-registrar" type="button">Registrar usuario</button>
+            <div id="estado"></div>
+        </section>
+
+        <section class="card">
+            <h2 style="margin-top:0;">Registros recientes <span class="badge">Tiempo real</span></h2>
+            <div id="mensajes"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            onSnapshot,
+            query,
+            orderBy,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_mUCiGv1vCnK_OxCbdrL2rZymGZ6sfTY",
+            authDomain: "jgstudiopru.firebaseapp.com",
+            projectId: "jgstudiopru",
+            storageBucket: "jgstudiopru.firebasestorage.app",
+            messagingSenderId: "815384311486",
+            appId: "1:815384311486:web:652bdb0a9bf4f687d210ef",
+            measurementId: "G-NWWX7MLPY4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const mensajes = document.getElementById("mensajes");
+        const estado = document.getElementById("estado");
+
+        async function guardarCliente() {
+            const payload = {
+                nombre: document.getElementById("nombre").value.trim(),
+                correo: document.getElementById("correo").value.trim(),
+                servicio: document.getElementById("servicio").value || null,
+                barbero: document.getElementById("barbero").value || null,
+                fecha: document.getElementById("fecha").value || null,
+                notas: document.getElementById("notas").value.trim() || null,
+                origen: "firebase-hosting",
+                createdAt: serverTimestamp()
+            };
+
+            if (!payload.nombre || !payload.correo) {
+                estado.textContent = "Llena nombre y correo.";
+                return;
+            }
+
+            try {
+                const docRef = await addDoc(collection(db, "lienzo_clientes"), payload);
+                estado.textContent = `Registro guardado con ID: ${docRef.id}`;
+            } catch (error) {
+                estado.textContent = `Error al guardar: ${error.message}`;
+            }
+        }
+
+        function escucharClientes() {
+            const q = query(collection(db, "lienzo_clientes"), orderBy("createdAt", "desc"));
+            onSnapshot(q, (snapshot) => {
+                mensajes.innerHTML = "";
+                snapshot.forEach((doc) => {
+                    const d = doc.data();
+                    const p = document.createElement("p");
+                    p.className = "item";
+                    const servicio = d.servicio ? ` | Servicio: ${d.servicio}` : "";
+                    const barbero = d.barbero ? ` | Barbero: ${d.barbero}` : "";
+                    const estadoPago = d.payment_status ? ` | Pago: ${d.payment_status}` : "";
+                    const estadoCita = d.status ? ` | Estado: ${d.status}` : "";
+                    const metodo = d.payment_method ? ` | Metodo: ${d.payment_method}` : "";
+                    const total = typeof d.total_amount !== "undefined" ? ` | Total: $${d.total_amount}` : "";
+                    p.textContent = `Nombre: ${d.nombre}${servicio}${barbero}${estadoCita}${estadoPago}${metodo}${total}`;
+                    mensajes.appendChild(p);
+                });
+            }, (error) => {
+                estado.textContent = `Error de lectura Firestore: ${error.message}`;
+            });
+        }
+
+        document.getElementById("btn-registrar").addEventListener("click", guardarCliente);
+        escucharClientes();
+    </script>
+</body>
+</html>

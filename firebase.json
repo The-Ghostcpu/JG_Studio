@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.php"
+    ],
+    "rewrites": [
+      {
+        "source": "/",
+        "destination": "/firebase-lienzo.html"
+      },
+      {
+        "source": "/firebase/lienzo",
+        "destination": "/firebase-lienzo.html"
+      }
+    ]
+  }
+}
