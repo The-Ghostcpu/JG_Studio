@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -69,6 +69,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme-global.css') }}?v={{ filemtime(public_path('css/theme-global.css')) }}">
 </head>
 <body>
     <section class="section section--light">
@@ -209,5 +210,12 @@
             boton.addEventListener("click", guardarCliente);
         }
     </script>
+    <script src="{{ asset('js/theme-global.js') }}?v={{ filemtime(public_path('js/theme-global.js')) }}"></script>
 </body>
 </html>
+
+
+
+
+
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -12,8 +12,44 @@
     <link rel="stylesheet" href="{{ asset('css/socials.css') }}?v={{ filemtime(public_path('css/socials.css')) }}">
 
     <style>
+        :root {
+            --feed-title-ig: #a97741;
+            --feed-title-yt: #c7362f;
+            --feed-subtitle: #6f6658;
+            --feed-card-bg: rgba(255, 255, 255, 0.9);
+            --feed-card-text: #1f1c17;
+            --feed-card-muted: #6f6658;
+            --feed-card-soft: #8a7f71;
+            --feed-ig-border: rgba(169, 119, 65, 0.3);
+            --feed-yt-border: rgba(199, 54, 47, 0.28);
+            --feed-action-border: rgba(169, 119, 65, 0.2);
+            --feed-action-hover: rgba(169, 119, 65, 0.12);
+            --feed-empty-bg: rgba(255, 255, 255, 0.65);
+            --feed-player-bg: #0f0f0f;
+            --feed-thumb-bg: linear-gradient(140deg, #242424, #101010);
+            --feed-yt-link: #c7362f;
+        }
+
+        html[data-theme="dark"] {
+            --feed-title-ig: #d4a853;
+            --feed-title-yt: #ff3b30;
+            --feed-subtitle: #aaa;
+            --feed-card-bg: rgba(255,255,255,0.06);
+            --feed-card-text: #fff;
+            --feed-card-muted: #ccc;
+            --feed-card-soft: #888;
+            --feed-ig-border: rgba(212,168,83,0.2);
+            --feed-yt-border: rgba(255,59,48,0.28);
+            --feed-action-border: rgba(255,255,255,0.1);
+            --feed-action-hover: rgba(255,255,255,0.08);
+            --feed-empty-bg: rgba(255,255,255,0.04);
+            --feed-player-bg: #0f0f0f;
+            --feed-thumb-bg: linear-gradient(140deg, #0f0f0f, #1e1e1e);
+            --feed-yt-link: #ff8b84;
+        }
+
         body, button, input, textarea, select {
-            font-family: Arial, sans-serif !important;
+            font-family: 'Poppins', sans-serif !important;
         }
 
         .ig-section-title,
@@ -22,12 +58,12 @@
             font-size: 2rem;
             margin-bottom: 8px;
         }
-        .ig-section-title { color: #d4a853; }
-        .yt-section-title { color: #ff3b30; }
+        .ig-section-title { color: var(--feed-title-ig); }
+        .yt-section-title { color: var(--feed-title-yt); }
 
         .ig-section-subtitle,
         .yt-section-subtitle {
-            color: #aaa;
+            color: var(--feed-subtitle);
             font-size: 1rem;
             margin-bottom: 22px;
         }
@@ -42,14 +78,14 @@
 
         .ig-card,
         .yt-card {
-            background: rgba(255,255,255,0.06);
+            background: var(--feed-card-bg);
             border-radius: 14px;
             overflow: hidden;
-            color: #fff;
+            color: var(--feed-card-text);
         }
 
         .ig-card {
-            border: 1px solid rgba(212,168,83,0.2);
+            border: 1px solid var(--feed-ig-border);
             transition: transform 0.25s, box-shadow 0.25s;
         }
         .ig-card:hover {
@@ -100,7 +136,7 @@
         }
         .ig-date {
             font-size: 0.75rem;
-            color: #888;
+            color: var(--feed-card-soft);
         }
         .ig-badge {
             margin-left: auto;
@@ -111,14 +147,14 @@
         }
         .ig-caption {
             font-size: 0.88rem;
-            color: #ccc;
+            color: var(--feed-card-muted);
             line-height: 1.5;
             margin-bottom: 14px;
             min-height: 40px;
         }
         .ig-actions {
             display: flex;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid var(--feed-action-border);
             padding-top: 10px;
             gap: 4px;
         }
@@ -126,7 +162,7 @@
             flex: 1;
             background: transparent;
             border: none;
-            color: #aaa;
+            color: var(--feed-card-soft);
             font-size: 0.82rem;
             font-weight: 600;
             padding: 6px 4px;
@@ -141,15 +177,15 @@
             gap: 5px;
         }
         .ig-btn:hover {
-            background: rgba(255,255,255,0.08);
+            background: var(--feed-action-hover);
             color: #d4a853;
         }
 
         .ig-empty {
             text-align: center;
-            color: #888;
+            color: var(--feed-card-soft);
             padding: 40px 20px;
-            background: rgba(255,255,255,0.04);
+            background: var(--feed-empty-bg);
             border-radius: 14px;
             border: 1px dashed rgba(212,168,83,0.3);
         }
@@ -162,14 +198,14 @@
         .ig-loader {
             text-align: center;
             padding: 40px 20px;
-            color: #aaa;
+            color: var(--feed-subtitle);
         }
 
         .yt-player-shell {
-            border: 1px solid rgba(255,59,48,0.28);
+            border: 1px solid var(--feed-yt-border);
             border-radius: 14px;
             overflow: hidden;
-            background: #0f0f0f;
+            background: var(--feed-player-bg);
             margin-bottom: 14px;
         }
         .yt-inline-player {
@@ -180,13 +216,13 @@
             background: #000;
         }
         .yt-now-playing {
-            color: #c7c7c7;
+            color: var(--feed-card-muted);
             font-size: 0.9rem;
             margin-bottom: 16px;
         }
 
         .yt-card {
-            border: 1px solid rgba(255,59,48,0.28);
+            border: 1px solid var(--feed-yt-border);
             transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
             text-decoration: none;
             display: block;
@@ -210,7 +246,7 @@
         }
         .yt-thumb {
             height: 170px;
-            background: linear-gradient(140deg, #0f0f0f, #1e1e1e);
+            background: var(--feed-thumb-bg);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -238,18 +274,19 @@
         .yt-body { padding: 14px; }
         .yt-title {
             margin: 0 0 8px;
-            color: #f4f4f4;
+            color: var(--feed-card-text);
             font-size: 0.95rem;
             line-height: 1.45;
             font-weight: 600;
             min-height: 44px;
         }
         .yt-meta {
-            color: #a8a8a8;
+            color: var(--feed-card-soft);
             font-size: 0.8rem;
             margin: 0;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme-global.css') }}?v={{ filemtime(public_path('css/theme-global.css')) }}">
 </head>
 <body>
     <div class="container">
@@ -308,7 +345,7 @@
             <p class="yt-section-subtitle">
                 {{ $youtubeFeed['channel_title'] ?? 'Canal de YouTube' }}
                 @if(!empty($youtubeFeed['channel_url']))
-                    - <a href="{{ $youtubeFeed['channel_url'] }}" target="_blank" rel="noopener noreferrer" style="color:#ff8b84;text-decoration:none;">Abrir canal</a>
+                    - <a href="{{ $youtubeFeed['channel_url'] }}" target="_blank" rel="noopener noreferrer" style="color:var(--feed-yt-link);text-decoration:none;">Abrir canal</a>
                 @endif
             </p>
 
@@ -401,7 +438,7 @@
                 : post.media_url;
 
             if (imgSrc) {
-                mediaHtml = `<img src="${imgSrc}" alt="Publicacion de Instagram" loading="lazy">`;
+                mediaHtml = `<img src="${imgSrc}" alt="Publicación de Instagram" loading="lazy">`;
             } else {
                 mediaHtml = `<div class="ig-placeholder"><i class="fa-brands fa-instagram"></i></div>`;
             }
@@ -537,5 +574,11 @@
         });
     })();
     </script>
+    <script src="{{ asset('js/theme-global.js') }}?v={{ filemtime(public_path('js/theme-global.js')) }}"></script>
 </body>
 </html>
+
+
+
+
+

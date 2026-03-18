@@ -6,7 +6,6 @@ use App\Http\Controllers\SocialMediaApiController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\Admin\BarberController as AdminBarberController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
-use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Payment\PayPalController;
 use App\Http\Controllers\Payment\StripeSimulationController;
@@ -42,10 +41,24 @@ Route::post('/payments/stripe/simulation/{appointment}', [StripeSimulationContro
     ->name('payments.stripe.simulation.complete')
     ->middleware('auth');
 
-Route::prefix('admin')->middleware('auth')->group(function () {
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/clientes/{user}', [AdminDashboardController::class, 'showClientProfile'])
+        ->name('admin.clients.show');
     Route::patch('/citas/{appointment}/estado', [AdminDashboardController::class, 'updateAppointmentStatus'])
         ->name('admin.appointments.status');
+    Route::patch('/citas/{appointment}/pagar', [AdminDashboardController::class, 'markAsPaid'])
+        ->name('admin.appointments.mark-paid');
+    Route::delete('/citas/{appointment}', [AdminDashboardController::class, 'destroyAppointment'])
+        ->name('admin.appointments.destroy');
+    
+    // Rutas para recordatorios
+    Route::post('/citas/{appointment}/crear-recordatorio', [AdminDashboardController::class, 'createReminder'])
+        ->name('admin.appointments.create-reminder');
+    Route::get('/citas/{appointment}/ver-recordatorio', [AdminDashboardController::class, 'showReminder'])
+        ->name('admin.appointments.show-reminder');
+    Route::post('/citas/{appointment}/enviar-recordatorio', [AdminDashboardController::class, 'sendReminder'])
+        ->name('admin.appointments.send-reminder');
 
     Route::get('/barberos', [AdminBarberController::class, 'index'])->name('admin.barbers.index');
     Route::post('/barberos', [AdminBarberController::class, 'store'])->name('admin.barbers.store');
@@ -54,10 +67,6 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/servicios', [AdminServiceController::class, 'index'])->name('admin.services.index');
     Route::post('/servicios', [AdminServiceController::class, 'store'])->name('admin.services.store');
     Route::delete('/servicios/{service}', [AdminServiceController::class, 'destroy'])->name('admin.services.destroy');
-
-    Route::get('/productos', [AdminProductController::class, 'index'])->name('admin.products.index');
-    Route::post('/productos', [AdminProductController::class, 'store'])->name('admin.products.store');
-    Route::delete('/productos/{product}', [AdminProductController::class, 'destroy'])->name('admin.products.destroy');
 });
 
 Auth::routes();

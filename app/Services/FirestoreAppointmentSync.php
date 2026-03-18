@@ -45,6 +45,7 @@ class FirestoreAppointmentSync
                 'payment_status' => ['stringValue' => (string) $appointment->payment_status],
                 'payment_method' => ['stringValue' => (string) $appointment->payment_method],
                 'payment_reference' => ['stringValue' => (string) ($appointment->payment_reference ?? '')],
+                'payment_capture_id' => ['stringValue' => (string) ($appointment->payment_capture_id ?? '')],
                 'confirmed_at' => ['stringValue' => (string) optional($appointment->confirmed_at)->toDateTimeString()],
                 'cancelled_at' => ['stringValue' => (string) optional($appointment->cancelled_at)->toDateTimeString()],
                 'cancellation_reason' => ['stringValue' => (string) ($appointment->cancellation_reason ?? '')],
@@ -73,6 +74,7 @@ class FirestoreAppointmentSync
                 'payment_status' => ['stringValue' => (string) $appointment->payment_status],
                 'payment_method' => ['stringValue' => (string) $appointment->payment_method],
                 'payment_reference' => ['stringValue' => (string) ($appointment->payment_reference ?? '')],
+                'payment_capture_id' => ['stringValue' => (string) ($appointment->payment_capture_id ?? '')],
                 'confirmed_at' => ['stringValue' => (string) optional($appointment->confirmed_at)->toDateTimeString()],
                 'cancelled_at' => ['stringValue' => (string) optional($appointment->cancelled_at)->toDateTimeString()],
                 'cancellation_reason' => ['stringValue' => (string) ($appointment->cancellation_reason ?? '')],
@@ -91,6 +93,7 @@ class FirestoreAppointmentSync
                 'payment_status',
                 'payment_method',
                 'payment_reference',
+                'payment_capture_id',
                 'confirmed_at',
                 'cancelled_at',
                 'cancellation_reason',
@@ -119,7 +122,7 @@ class FirestoreAppointmentSync
         $url = $baseUrl . '?' . $query;
 
         try {
-            Http::timeout(10)->patch($url, $payload)->throw();
+            Http::connectTimeout(1)->timeout(3)->patch($url, $payload)->throw();
         } catch (\Throwable $e) {
             Log::warning('No se pudo sincronizar cita a Firestore.', [
                 'appointment_id' => $appointmentId,

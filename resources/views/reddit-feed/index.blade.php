@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -60,6 +60,7 @@
             border-radius: 20px;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme-global.css') }}?v={{ filemtime(public_path('css/theme-global.css')) }}">
 </head>
 <body>
 
@@ -86,13 +87,13 @@
     const contenedor = document.querySelector('#instagram-feed');
     const loader    = document.querySelector('#loader');
 
-    // ─── Configuración ────────────────────────────────────────────────────────
+    // â”€â”€â”€ Configuración â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Reemplaza ACCESS_TOKEN con tu token de Instagram Graph API
     // (token de larga duración generado desde Meta for Developers)
     const ACCESS_TOKEN = '{{ config("services.instagram.token", "") }}';
     const LIMIT        = 6;   // cantidad de posts a mostrar
 
-    // ─── Helpers ──────────────────────────────────────────────────────────────
+    // â”€â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function formatDate(isoString) {
         if (!isoString) return '';
         const d = new Date(isoString);
@@ -128,7 +129,7 @@
 
         // Caption truncada
         const caption = post.caption
-            ? (post.caption.length > 120 ? post.caption.slice(0, 120) + '…' : post.caption)
+            ? (post.caption.length > 120 ? post.caption.slice(0, 120) + 'â€¦' : post.caption)
             : '<em class="text-muted">Sin descripción</em>';
 
         div.innerHTML = `
@@ -153,11 +154,11 @@
                 <div class="d-flex justify-content-between border-top pt-2 mt-3">
                     <button class="btn btn-interaction flex-grow-1 border-0">
                         <i class="fa-regular fa-heart"></i>
-                        ${post.like_count !== undefined ? post.like_count : '—'}
+                        ${post.like_count !== undefined ? post.like_count : 'â€”'}
                     </button>
                     <button class="btn btn-interaction flex-grow-1 border-0">
                         <i class="fa-regular fa-comment"></i>
-                        ${post.comments_count !== undefined ? post.comments_count : '—'}
+                        ${post.comments_count !== undefined ? post.comments_count : 'â€”'}
                     </button>
                     <a href="${post.permalink}" target="_blank" rel="noopener noreferrer"
                        class="btn btn-interaction flex-grow-1 border-0">
@@ -169,7 +170,7 @@
         return div;
     }
 
-    // ─── Fetch a Instagram Graph API ──────────────────────────────────────────
+    // â”€â”€â”€ Fetch a Instagram Graph API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function loadFeed() {
         if (!ACCESS_TOKEN) {
             loader.innerHTML = `
@@ -216,5 +217,12 @@
     loadFeed();
 </script>
 
+    <script src="{{ asset('js/theme-global.js') }}?v={{ filemtime(public_path('js/theme-global.js')) }}"></script>
 </body>
 </html>
+
+
+
+
+
+

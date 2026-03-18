@@ -554,3 +554,40 @@
         padding: 24px 16px 40px;
     }
 }
+
+html[data-theme="dark"] .booking-page {
+    background: #101216;
+    color: #efe5d5;
+}
+
+html[data-theme="dark"] .booking-header,
+html[data-theme="dark"] .booking-card,
+html[data-theme="dark"] .haircut-option__content,
+html[data-theme="dark"] .service-option,
+html[data-theme="dark"] .payment-option__content {
+    background: #1a1d24;
+    border-color: #2f343e;
+    color: #efe5d5;
+}
+
+html[data-theme="dark"] .booking-card__header {
+    background: #0c0d10;
+}
+
+html[data-theme="dark"] .booking-card__header p,
+html[data-theme="dark"] .payment-info,
+html[data-theme="dark"] .service-option__details,
+html[data-theme="dark"] .form-section .optional {
+    color: #cabaa1;
+}
+
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group textarea {
+    background: #13161c;
+    border-color: #353a44;
+    color: #efe5d5;
+}
+
+html[data-theme="dark"] .payment-info {
+    background: #20242b;
+}

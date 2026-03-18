@@ -1,14 +1,19 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>JGSTUDIO - Barbería</title>
 
+    <!-- LogRocket -->
+    <script src="https://cdn.logr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+    <script>window.LogRocket && window.LogRocket.init('my-organitation/pruebas-2-w1hph');</script>
+
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=playfair-display:400,600,700|poppins:300,400,500,600" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/styleH.css') }}?v={{ filemtime(public_path('css/styleH.css')) }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="{{ asset('css/theme-global.css') }}?v={{ filemtime(public_path('css/theme-global.css')) }}">
 </head>
 <body>
     <div class="topbar">
@@ -17,10 +22,7 @@
             <a href="#" id="social-facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>
             <a href="#" id="social-instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">ig</a>
         </div>
-        <div class="topbar__right">
-            <span>t: (55) 52.04.68.24</span>
-            <span>wh: (55) 13.89.43.44</span>
-        </div>
+      
     </div>
 
     <header class="hero" id="inicio">
@@ -32,16 +34,22 @@
             <ul class="nav__menu">
                 <li><a href="#inicio">Home</a></li>
                 <li><a href="#contacto">Nosotros</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#tienda">Tienda</a></li>
+                <li><a href="#sesiones">Catálogo</a></li>
                 <li><a href="{{ route('socials.index') }}">Redes</a></li>
-                <li><a href="#contacto">Contacto</a></li>
             </ul>
             <div class="nav__actions">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema" aria-pressed="false">
+                    <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                            <path d="M20.742 13.045A8.088 8.088 0 0 1 10.955 3.26a1 1 0 0 0-1.129-1.316A10.001 10.001 0 1 0 22.056 14.17a1 1 0 0 0-1.314-1.125z"></path>
+                        </svg>
+                    </span>
+                </button>
                 @if (Route::has('login'))
                     @auth
-                        <a class="nav__admin" href="{{ route('admin.dashboard') }}">Admin</a>
-                        <a class="nav__admin" href="{{ route('admin.dashboard') }}#productos">Productos</a>
+                        @if (auth()->user()?->is_admin)
+                            <a class="nav__admin" href="{{ route('admin.dashboard') }}">Admin</a>
+                        @endif
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="nav__logout">Salir</button>
@@ -56,8 +64,7 @@
                 <a class="nav__cta" href="{{ route('appointments.create') }}">Agendar cita</a>
             </div>
         </nav>
-
-        <div class="hero__media">
+<div class="hero__media">
             <div class="hero__image" style="background-image: url('{{ asset('ImagenesBARBE/images.jpg') }}');"></div>
             <div class="hero__image" style="background-image: url('{{ asset('ImagenesBARBE/imagen2.jpg') }}');"></div>
             <div class="hero__image" style="background-image: url('{{ asset('ImagenesBARBE/image3.jpg') }}');"></div>
@@ -69,52 +76,6 @@
         </div>
     </header>
 
-    <section class="section section--light" id="tienda">
-        <div class="section__heading">
-            <h2>Más vendidos</h2>
-            <span class="section__line"></span>
-        </div>
-        <div class="product-grid">
-            @forelse ($products ?? [] as $product)
-                @php
-                    $image = $product->image_url ?: 'ImagenesBARBE/images.jpg';
-                    $imageUrl = str_starts_with($image, 'http') ? $image : asset($image);
-                @endphp
-                <article class="product-card">
-                    <div class="product-card__image" style="background-image: url('{{ $imageUrl }}');"></div>
-                    <div class="product-card__body">
-                        <h3>{{ $product->name }}</h3>
-                        <p>${{ number_format($product->price, 2) }}</p>
-                    </div>
-                </article>
-            @empty
-                <p>No hay productos aún.</p>
-            @endforelse
-
-        </div>
-    </section>
-
-    <section class="section section--dark" id="servicios">
-        <div class="section__heading section__heading--center">
-            <h2>Servicios</h2>
-            <span class="section__line section__line--light"></span>
-        </div>
-        <div class="service-grid">
-            @forelse ($services ?? [] as $service)
-                <article class="service-card">
-                    <h3>{{ $service->name }}</h3>
-                    <p>{{ $service->description ?? 'Servicio premium con acabado detallado.' }}</p>
-                    <div class="service-card__meta">
-                        <span>{{ $service->duration_minutes }} min</span>
-                        <strong>${{ number_format($service->price, 2) }}</strong>
-                    </div>
-                </article>
-            @empty
-                <p>No hay servicios activos todavía.</p>
-            @endforelse
-        </div>
-    </section>
-
     <section class="section section--light" id="sesiones">
         <div class="section__heading">
             <h2>Variedad de cortes</h2>
@@ -123,16 +84,16 @@
         <div class="cut-grid">
             @php
                 $cuts = [
-                    ['image' => 'ImagenesBARBE/corte1.jpg', 'tag' => 'Minimal', 'name' => 'Buzz moderno', 'description' => 'Corte corto uniforme y limpio.', 'price' => 100],
-                    ['image' => 'ImagenesBARBE/corte2.jpg', 'tag' => 'Clasico', 'name' => 'Corte clasico', 'description' => 'Elegancia atemporal con volumen controlado.', 'price' => 110],
-                    ['image' => 'ImagenesBARBE/corte3.jpg', 'tag' => 'Textura', 'name' => 'Crop texturizado', 'description' => 'Capas cortas y textura definida.', 'price' => 120],
-                    ['image' => 'ImagenesBARBE/corte4.jpg', 'tag' => 'Fade', 'name' => 'Fade bajo', 'description' => 'Desvanecido suave con acabado natural.', 'price' => 115],
-                    ['image' => 'ImagenesBARBE/corte5.jpg', 'tag' => 'Fade', 'name' => 'Fade medio', 'description' => 'Transicion media con lineas limpias.', 'price' => 125],
-                    ['image' => 'ImagenesBARBE/corte6.jpg', 'tag' => 'Volumen', 'name' => 'Pompadour', 'description' => 'Volumen frontal con perfil definido.', 'price' => 130],
-                    ['image' => 'ImagenesBARBE/corte7.jpg', 'tag' => 'Clasico', 'name' => 'Side part', 'description' => 'Partido lateral elegante y versatil.', 'price' => 110],
-                    ['image' => 'ImagenesBARBE/corte8.jpg', 'tag' => 'Contraste', 'name' => 'Undercut', 'description' => 'Laterales cortos con parte superior marcada.', 'price' => 140],
-                    ['image' => 'ImagenesBARBE/corte9.jpg', 'tag' => 'Moderno', 'name' => 'French crop', 'description' => 'Flequillo corto y textura frontal.', 'price' => 120],
-                    ['image' => 'ImagenesBARBE/corte10.jpg', 'tag' => 'Clasico', 'name' => 'Ivy league', 'description' => 'Acabado sobrio con estilo ejecutivo.', 'price' => 135],
+                    ['image' => 'ImagenesBARBE/corte1.jpg', 'tag' => 'Minimal', 'name' => 'Buzz moderno', 'description' => 'Corte corto uniforme y limpio.', 'price' => 100,],
+                    ['image' => 'ImagenesBARBE/corte2.jpg', 'tag' => 'Clásico', 'name' => 'Corte clásico', 'description' => 'Elegancia atemporal con volumen controlado.', 'price' => 110,],
+                    ['image' => 'ImagenesBARBE/corte3.jpg', 'tag' => 'Textura', 'name' => 'Crop texturizado', 'description' => 'Capas cortas y textura definida.', 'price' => 120,],
+                    ['image' => 'ImagenesBARBE/corte4.jpg', 'tag' => 'Fade', 'name' => 'Fade bajo', 'description' => 'Desvanecido suave con acabado natural.', 'price' => 115,],
+                    ['image' => 'ImagenesBARBE/corte5.jpg', 'tag' => 'Fade', 'name' => 'Fade medio', 'description' => 'Transición media con líneas limpias.', 'price' => 125,],
+                    ['image' => 'ImagenesBARBE/corte6.jpg', 'tag' => 'Volumen', 'name' => 'Pompadour', 'description' => 'Volumen frontal con perfil definido.', 'price' => 130,],
+                    ['image' => 'ImagenesBARBE/corte7.jpg', 'tag' => 'Clásico', 'name' => 'Side part', 'description' => 'Partido lateral elegante y versátil.', 'price' => 110,],
+                    ['image' => 'ImagenesBARBE/corte8.jpg', 'tag' => 'Contraste', 'name' => 'Undercut', 'description' => 'Laterales cortos con parte superior marcada.', 'price' => 140,],
+                    ['image' => 'ImagenesBARBE/corte9.jpg', 'tag' => 'Moderno', 'name' => 'French crop', 'description' => 'Flequillo corto y textura frontal.', 'price' => 120,],
+                    ['image' => 'ImagenesBARBE/corte10.jpg', 'tag' => 'Clásico', 'name' => 'Ivy league', 'description' => 'Acabado sobrio con estilo ejecutivo.', 'price' => 135,],
                 ];
             @endphp
 
@@ -145,7 +106,7 @@
                         <p>{{ $cut['description'] }}</p>
                         <div class="cut-card__footer">
                             <span class="cut-card__price">${{ number_format($cut['price'], 2) }}</span>
-                            <a href="{{ route('appointments.create') }}" class="cut-card__cta">
+                            <a href="{{ route('appointments.create', ['haircut' => \Illuminate\Support\Str::slug($cut['name'])]) }}" class="cut-card__cta">
                                 Reservar
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -158,34 +119,33 @@
             @endforeach
         </div>
     </section>
-
-    <section class="section section--accent" id="contacto">
+<section class="section section--accent" id="contacto">
         <div class="section__heading">
-            <h2>Quienes somos</h2>
+            <h2>Quiénes somos</h2>
             <span class="section__line section__line--light"></span>
         </div>
 
         <div class="about-grid-home">
             <article class="contact-card">
                 <h3>Nuestra esencia</h3>
-                <p>En Lienzo rescatamos el arte de la barberia clasica y lo llevamos a una experiencia moderna. Cuidamos cada detalle: diagnostico, estilo y acabado.</p>
-                <p>Sumamos tradicion, higiene impecable y productos premium para que cada visita sea un ritual de confianza y comodidad.</p>
-                <p>Espuma caliente, toalla tibia y precision en cada linea: ese es nuestro sello.</p>
+                <p>En Lienzo rescatamos el arte de la barbería clásica y lo llevamos a una experiencia moderna. Cuidamos cada detalle: diagnóstico, estilo y acabado.</p>
+                <p>Sumamos tradición, higiene impecable y productos premium para que cada visita sea un ritual de confianza y comodidad.</p>
+                <p>Espuma caliente, toalla tibia y precisión en cada línea: ese es nuestro sello.</p>
             </article>
 
             <article class="contact-card">
-                <h3>Menu</h3>
+                <h3>Menú</h3>
                 <ul class="about-list">
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="{{ route('appointments.create') }}">Haz una cita</a></li>
-                    <li><a href="#tienda">Tienda</a></li>
+                    <li><a href="#sesiones">Catálogo</a></li>
                 </ul>
             </article>
 
             <article class="contact-card">
-                <h3>Contactanos</h3>
+                <h3>Contáctanos</h3>
                 <ul class="about-list">
-                    <li>Telefono para citas: 55 5510 4500</li>
+                    <li>Teléfono para citas: 55 5510 4500</li>
                     <li><a href="https://www.whatsapp.com/?lang=es">Whatsapp: 55 5510 4500</a></li>
                     <li><a href="mailto:contacto@lienzo.mx">contacto@lienzo.mx</a></li>
                 </ul>
@@ -196,7 +156,7 @@
             <article class="contact-card">
                 <h3>Nos ubicamos en</h3>
                 <p>C. Lazaro Cardenas, 93628 Puntilla Aldama, Ver.</p>
-                <div id="geo-map" aria-label="Mapa de ubicacion"></div>
+                <div id="geo-map" aria-label="Mapa de ubicación"></div>
             </article>
         </div>
 
@@ -227,8 +187,8 @@
 
     <footer class="footer">
         <div class="footer__content">
-            <span>JGSTUDIO · Barbería</span>
-            <span>© 2026</span>
+            <span>JGSTUDIO · Barberia</span>
+            <span>Año 2026</span>
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -246,8 +206,35 @@
             setTimeout(() => map.invalidateSize(), 200);
         }
 
-        // Cargar datos de redes sociales (función legacy)
+        // Cargar datos de redes sociales (funcionn legacy)
         loadSocialMediaApi('{{ url('/api/redes-sociales') }}', 'social-api-list', 'social-api-updated');
     </script>
+    <script src="{{ asset('js/theme-global.js') }}?v={{ filemtime(public_path('js/theme-global.js')) }}"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

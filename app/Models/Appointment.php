@@ -49,6 +49,9 @@ class Appointment extends Model
         'cancelled_at',
         'cancellation_reason',
         'notes',
+        'reminder_created_at',
+        'reminder_sent',
+        'reminder_sent_at',
     ];
 
     protected $casts = [
@@ -56,6 +59,9 @@ class Appointment extends Model
         'ends_at' => 'datetime',
         'confirmed_at' => 'datetime',
         'cancelled_at' => 'datetime',
+        'reminder_created_at' => 'datetime',
+        'reminder_sent_at' => 'datetime',
+        'reminder_sent' => 'boolean',
     ];
 
     /**

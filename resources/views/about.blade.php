@@ -192,13 +192,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme-global.css') }}?v={{ filemtime(public_path('css/theme-global.css')) }}">
 </head>
 <body>
     <section class="about-shell">
-        <!-- Seccion principal tipo "Quienes somos", inspirada en el diseno de referencia -->
+        <!-- Sección principal tipo "Quiénes somos", inspirada en el diseño de referencia -->
         <div class="about-grid">
             <div>
-                <div class="about-title">QUIENES SOMOS</div>
+                <div class="about-title">QUIÉNES SOMOS</div>
                 <div class="about-copy">
                     <p>En Lienzo rescatamos el arte de la barber&iacute;a cl&aacute;sica y lo llevamos a una experiencia moderna. Cuidamos cada detalle: diagn&oacute;stico, estilo y acabado.</p>
                     <p>Sumamos tradici&oacute;n, higiene impecable y productos premium para que cada visita sea un ritual de confianza y comodidad.</p>
@@ -207,7 +208,7 @@
             </div>
 
             <div>
-                <div class="about-title">MENU</div>
+                <div class="about-title">MENÚ</div>
                 <ul class="menu-list">
                     <li><a href="{{ url('/#inicio') }}">Inicio</a></li>
                     <li><a href="{{ route('appointments.create') }}">Haz una cita</a></li>
@@ -353,6 +354,14 @@
             setTimeout(() => map.invalidateSize(), 200);
         }
     </script>
+    <script src="{{ asset('js/theme-global.js') }}?v={{ filemtime(public_path('js/theme-global.js')) }}"></script>
 </body>
 </html>
+
+
+
+
+
+
+
 

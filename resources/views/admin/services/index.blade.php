@@ -7,6 +7,33 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=playfair-display:400,600,700|poppins:300,400,500,600" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/styleH.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme-global.css') }}?v={{ filemtime(public_path('css/theme-global.css')) }}">
+    <style>
+        .btn-delete {
+            border: 0;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #c74842 0%, #b73b36 100%);
+            color: #ffe6cc;
+            font-weight: 700;
+            font-size: 1.8rem;
+            line-height: 1;
+            padding: 12px 16px;
+            cursor: pointer;
+            min-width: 98px;
+            transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+            box-shadow: 0 8px 18px rgba(183, 59, 54, 0.35);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .btn-delete:active {
+            transform: translateY(0);
+            filter: brightness(0.96);
+        }
+    </style>
 </head>
 <body>
     <section class="section" style="min-height: 100vh; padding-top: 48px;">
@@ -64,7 +91,7 @@
                             <form method="POST" action="{{ route('admin.services.destroy', $service) }}">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn-ghost">Eliminar</button>
+                                <button type="submit" class="btn-delete">Eliminar</button>
                             </form>
                         </div>
                     @empty
@@ -74,5 +101,12 @@
             </div>
         </div>
     </section>
+    <script src="{{ asset('js/theme-global.js') }}?v={{ filemtime(public_path('js/theme-global.js')) }}"></script>
 </body>
 </html>
+
+
+
+
+
+

@@ -13,11 +13,31 @@
     box-sizing: border-box;
 }
 
+:root {
+    --social-bg: linear-gradient(135deg, #f7f3ea 0%, #ece2d3 100%);
+    --social-text: #1f1c17;
+    --social-muted: #5f5649;
+    --social-card: rgba(255, 255, 255, 0.86);
+    --social-border: rgba(169, 119, 65, 0.26);
+    --social-title: #a97741;
+    --social-btn-text: #1a1a1a;
+}
+
+html[data-theme="dark"] {
+    --social-bg: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    --social-text: #ffffff;
+    --social-muted: #aaa;
+    --social-card: rgba(255, 255, 255, 0.05);
+    --social-border: rgba(212, 168, 83, 0.2);
+    --social-title: #d4a853;
+    --social-btn-text: #1a1a1a;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    background: var(--social-bg);
     min-height: 100vh;
-    color: #fff;
+    color: var(--social-text);
 }
 
 /* ========================================
@@ -42,12 +62,12 @@ body {
 .header h1 {
     font-family: 'Playfair Display', serif;
     font-size: 3rem;
-    color: #d4a853;
+    color: var(--social-title);
     margin-bottom: 10px;
 }
 
 .header p {
-    color: #aaa;
+    color: var(--social-muted);
     font-size: 1.1rem;
 }
 
@@ -67,12 +87,12 @@ body {
    ======================================== */
 
 .social-card {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--social-card);
     border-radius: 20px;
     padding: 30px;
     text-align: center;
     transition: all 0.3s ease;
-    border: 1px solid rgba(212, 168, 83, 0.2);
+    border: 1px solid var(--social-border);
     text-decoration: none;
     color: inherit;
     display: block;
@@ -80,7 +100,7 @@ body {
 
 .social-card:hover {
     transform: translateY(-10px);
-    border-color: #d4a853;
+    border-color: var(--social-title);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
@@ -101,12 +121,12 @@ body {
     font-family: 'Playfair Display', serif;
     font-size: 1.5rem;
     margin-bottom: 10px;
-    color: #d4a853;
+    color: var(--social-title);
 }
 
 .social-card .username {
     font-size: 1.1rem;
-    color: #ccc;
+    color: var(--social-muted);
     margin-bottom: 15px;
 }
 
@@ -114,8 +134,8 @@ body {
 .social-card .visit-btn {
     display: inline-block;
     padding: 10px 25px;
-    background: #d4a853;
-    color: #1a1a1a;
+    background: var(--social-title);
+    color: var(--social-btn-text);
     border-radius: 25px;
     font-weight: 600;
     transition: all 0.3s ease;
@@ -131,7 +151,7 @@ body {
 
 .updated-info {
     text-align: center;
-    color: #666;
+    color: var(--social-muted);
     font-size: 0.9rem;
     padding-top: 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -140,7 +160,7 @@ body {
 .back-link {
     display: inline-block;
     margin-top: 30px;
-    color: #d4a853;
+    color: var(--social-title);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;

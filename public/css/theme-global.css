@@ -1,0 +1,158 @@
+:root {
+    --global-bg: #f5f1e8;
+    --global-surface: #ffffff;
+    --global-text: #1f1c17;
+    --global-muted: #6f6658;
+    --global-border: #e2d7c5;
+    --global-accent: #c3925b;
+}
+
+html[data-theme="dark"] {
+    --global-bg: #0f1013;
+    --global-surface: #171a20;
+    --global-text: #f4e9d7;
+    --global-muted: #c8b89e;
+    --global-border: #2e323a;
+    --global-accent: #d7a34d;
+}
+
+html[data-theme="dark"] body {
+    background-color: var(--global-bg);
+    color: var(--global-text);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] span,
+html[data-theme="dark"] label,
+html[data-theme="dark"] li,
+html[data-theme="dark"] small,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] td,
+html[data-theme="dark"] th,
+html[data-theme="dark"] legend {
+    color: var(--global-text);
+}
+
+html[data-theme="dark"] a {
+    color: var(--global-accent);
+}
+
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .bg-white {
+    background: #14171d !important;
+    border-color: var(--global-border) !important;
+}
+
+html[data-theme="dark"] .navbar-brand,
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .dropdown-item,
+html[data-theme="dark"] .text-dark {
+    color: var(--global-text) !important;
+}
+
+html[data-theme="dark"] .dropdown-menu {
+    background: var(--global-surface);
+    border-color: var(--global-border);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background: var(--global-surface);
+    color: var(--global-text);
+    border-color: var(--global-border);
+}
+
+html[data-theme="dark"] button {
+    color: var(--global-text);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .admin-panel,
+html[data-theme="dark"] .admin-kpi-card,
+html[data-theme="dark"] .admin-list-item,
+html[data-theme="dark"] .client-card,
+html[data-theme="dark"] .service-admin-card {
+    background: var(--global-surface);
+    border-color: var(--global-border);
+}
+
+html[data-theme="dark"] [style*="color: #555"],
+html[data-theme="dark"] [style*="color:#555"],
+html[data-theme="dark"] [style*="color: #666"],
+html[data-theme="dark"] [style*="color:#666"],
+html[data-theme="dark"] [style*="color: #aaa"],
+html[data-theme="dark"] [style*="color:#aaa"] {
+    color: var(--global-text) !important;
+}
+
+html[data-theme="dark"] [style*="background: #f2f2f2"],
+html[data-theme="dark"] [style*="background:#f2f2f2"],
+html[data-theme="dark"] [style*="background: #ffe9e9"],
+html[data-theme="dark"] [style*="background:#ffe9e9"],
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#fff"] {
+    background: var(--global-surface) !important;
+    border-color: var(--global-border) !important;
+}
+
+[data-theme-toggle] {
+    border: 1px solid #2e323c;
+    background: linear-gradient(135deg, #171a22, #11141b);
+    color: #f6ecdd;
+    border-radius: 999px;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    z-index: 1200;
+}
+
+[data-theme-toggle]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme-toggle] [data-theme-icon] {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #f2be51, #d7901d);
+    color: #191302;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+[data-theme-toggle] [data-theme-icon] svg {
+    display: block;
+}
+
+.global-theme-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+}
+
+@media (max-width: 760px) {
+    .global-theme-toggle {
+        right: 12px;
+        bottom: 12px;
+    }
+}
